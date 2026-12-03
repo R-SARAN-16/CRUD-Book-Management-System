@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Book</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f6fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #20243a;
+        }
+        .form-card {
+            background: white;
+            width: 400px;
+            max-width: calc(100% - 60px);
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
+        }
+        h2 { margin-top: 0; }
+        p { color: #777; margin-bottom: 25px; }
+        label { display: block; margin: 16px 0 7px; font-weight: 600; }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 13px;
+            background: #5146e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .back { display: block; margin-top: 18px; text-align: center; color: #5146e5; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <h2>📖 Add a New Book</h2>
+        <p>Enter the book details below.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Book Title</label>
+            <input type="text" name="title" placeholder="Enter book title" required>
+
+            <label>Author</label>
+            <input type="text" name="author" placeholder="Enter author name" required>
+
+            <label>Price (₹)</label>
+            <input type="number" name="price" placeholder="Enter price" min="0" required>
+
+            <button type="submit">Add Book</button>
+        </form>
+
+        <a href="{% url 'book_list' %}" class="back">← Back to Library</a>
+    </div>
+</body>
+</html>
